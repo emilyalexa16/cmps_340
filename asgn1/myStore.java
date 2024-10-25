@@ -44,6 +44,7 @@ public class MyStore {
 						printMenu();
 				}	
 			}				
+			scanner.close();
 		} catch (Exception e) { e.printStackTrace(); }
 	}
 
