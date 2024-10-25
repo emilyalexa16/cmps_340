@@ -1,3 +1,8 @@
+/* myStore.java: The First Java JDBC Program
+ * Compile: javac -cp "postgresql-42.7.4.jar" MyStore.java
+ * Run: java -cp ".:postgresql-42.7.4.jar" MyStore
+ * Description: This program uses JDBC with PostgreSQL to interact with a database which contains a single table for books. The program is a standalone Java application with a menu-driven user interface. The main users of the system are employees of a bookstore.
+*/
 import java.sql.*;
 import java.util.Scanner;
 
