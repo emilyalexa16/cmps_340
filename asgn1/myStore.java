@@ -84,7 +84,7 @@ public class MyStore {
 					} while (rs.next());
 				}
 				System.out.println();
-			} catch (Exception e) { e.printStackTrace(); }
+		} catch (Exception e) { e.printStackTrace(); }
 
 	}
 
