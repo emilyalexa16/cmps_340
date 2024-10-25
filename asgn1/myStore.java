@@ -66,24 +66,24 @@ public class MyStore {
 	public static void searchBooksByGenre(Connection connection, Scanner scanner) {
 		String sql = "SELECT * FROM book WHERE genre = ? ORDER BY title ASC";
 		try (PreparedStatement ps = connection.prepareStatement(sql)) {
-				System.out.print("Enter a genre: ");
-				String input = scanner.next();
-				System.out.println(input + " books:");
-				ps.setString(1, input);
-				ResultSet rs = ps.executeQuery();
-				if (!rs.next()) {
-					System.out.println("No book found.");
-				} else {
-					do {
-						String isbn = rs.getString(1);
-						String title = rs.getString(2);
-						String publisher = rs.getString(3);
-						String genre = rs.getString(4);
-						double unitPrice = rs.getDouble(5);
-						System.out.println(isbn + ", " + title + ", " + publisher + ", " + genre + ", " + unitPrice + " ");
-					} while (rs.next());
-				}
-				System.out.println();
+			System.out.print("Enter a genre: ");
+			String input = scanner.next();
+			System.out.println(input + " books:");
+			ps.setString(1, input);
+			ResultSet rs = ps.executeQuery();
+			if (!rs.next()) {
+				System.out.println("No book found.");
+			} else {
+				do {
+					String isbn = rs.getString(1);
+					String title = rs.getString(2);
+					String publisher = rs.getString(3);
+					String genre = rs.getString(4);
+					double unitPrice = rs.getDouble(5);
+					System.out.println(isbn + ", " + title + ", " + publisher + ", " + genre + ", " + unitPrice + " ");
+				} while (rs.next());
+			}
+			System.out.println();
 		} catch (Exception e) { e.printStackTrace(); }
 
 	}
