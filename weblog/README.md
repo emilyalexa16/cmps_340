@@ -65,3 +65,5 @@ CREATE TABLE book (
     PRIMARY KEY (isbn)
 );
 ```
+
+This sample program also shows how to create, read, and write auto-increment attributes and how to read, write and display system time in db with PostgreSQL. 
