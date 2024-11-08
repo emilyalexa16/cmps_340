@@ -34,7 +34,7 @@ public class PasswordEncrption {
 		else {
 			System.out.println("-----Failed!");
 		}
+		kb.close();
 	}
-	kb.close();
 }
 
