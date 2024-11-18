@@ -7,6 +7,7 @@ public class Blog {
     private boolean is_private;
     private String dateTime;
     private String email;
+    private String blogger_name;
 
     public Blog() {
         id = 0;
@@ -15,6 +16,7 @@ public class Blog {
         is_private = true;
         dateTime = "";
         email = "";
+        blogger_name = "";
     }
 
     // Getters
@@ -30,6 +32,8 @@ public class Blog {
     public String getDateTime() { return dateTime; }
 
     public String getEmail() { return email; }
+
+    public String getBloggerName() { return blogger_name; }
 
     // Setters
 
@@ -47,5 +51,7 @@ public class Blog {
     public void setDateTime(String input) { dateTime = input; }
 
     public void setEmail(String input) { email = input; }
+
+    public void setBloggerName(String input) { blogger_name = input; }
 
 }

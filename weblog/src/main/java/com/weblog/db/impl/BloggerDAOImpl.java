@@ -29,7 +29,7 @@ public class BloggerDAOImpl implements BloggerDAO {
     @Override
     public ArrayList<Blogger> getAllBloggers() {
         ArrayList<Blogger> bloggers = new ArrayList<Blogger>();
-        String sql = "SELECT * FROM blogger";
+        String sql = "SELECT email, name, address FROM blogger";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ResultSet rs = ps.executeQuery();
             while (rs.next()) { 
@@ -45,9 +45,8 @@ public class BloggerDAOImpl implements BloggerDAO {
     private Blogger resultSetToBlogger(ResultSet rs) throws SQLException {
         Blogger blogger = new Blogger();
         blogger.setEmail(rs.getString(1));
-        blogger.setPassword(rs.getString(2));
-        blogger.setName(rs.getString(3));
-        blogger.setEmail(rs.getString(4));
+        blogger.setName(rs.getString(2));
+        blogger.setAddress(rs.getString(3));
         return blogger;
     }
 }

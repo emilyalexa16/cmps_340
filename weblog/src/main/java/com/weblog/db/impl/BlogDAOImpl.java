@@ -16,7 +16,7 @@ public class BlogDAOImpl implements BlogDAO {
     @Override
     public ArrayList<Blog> getAllBlogs() {
         ArrayList<Blog> blogs = new ArrayList<Blog>();
-        String sql = "SELECT * from blog";
+        String sql = "SELECT blog.*, blogger.name from blog NATURAL JOIN blogger";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ResultSet rs = ps.executeQuery();
             while (rs.next()) { 
@@ -50,6 +50,7 @@ public class BlogDAOImpl implements BlogDAO {
         blog.setPrivacy(rs.getString(4));
         blog.setDateTime(rs.getString(5));
         blog.setEmail(rs.getString(6));
+        blog.setBloggerName(rs.getString(7));
         return blog;
     }
     
