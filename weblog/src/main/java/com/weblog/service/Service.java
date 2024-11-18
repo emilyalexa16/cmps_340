@@ -1,0 +1,37 @@
+package com.weblog.service;
+
+import java.util.List;
+import com.weblog.entity.Blog;
+import com.weblog.entity.Blogger;
+import com.weblog.service.managers.BlogManager;
+import com.weblog.service.managers.BloggerManager;
+
+public class Service {
+    private BlogManager blogManager;
+    private BloggerManager bloggerManager;
+
+    public Service(BlogManager blogManager, BloggerManager bloggerManager) {
+        this.blogManager = blogManager;
+        this.bloggerManager = bloggerManager;
+    }
+
+    // Blog Management
+
+    public Blog createBlog(Blog blog) {
+        return blogManager.createBlog(blog);
+    }
+
+    public List<Blog> getAllBlogs() {
+        return blogManager.getAllBlogs();
+    }
+
+    // Blogger Management
+
+    public Blogger createBlogger(Blogger blogger) {
+        return bloggerManager.createBlogger(blogger);
+    }
+
+    public List<Blogger> getAllBloggers() {
+        return bloggerManager.getAllBloggers();
+    }
+}
