@@ -1,5 +1,6 @@
 package com.weblog.ui;
 
+import java.util.Scanner;
 import com.weblog.service.Service;
 import com.weblog.ui.blog.AddBlogPresenter;
 import com.weblog.ui.blog.ListAllBlogsPresenter;
@@ -9,6 +10,7 @@ import com.weblog.ui.blogger.ListAllBloggersPresenter;
 public class MainPresenter {
     private MainView mainView;
     private Service service;
+    private Scanner scanner = new Scanner(System.in);
 
     // Blog presenters
     private AddBlogPresenter addBlogPresenter;
@@ -48,11 +50,12 @@ public class MainPresenter {
                     System.out.println("Invalid selection. Select a number from 1-5.");
             }
         }
+        scanner.close();
     }
 
     private AddBloggerPresenter getAddBloggerPresenter() {
         if (addBloggerPresenter == null) {
-            addBloggerPresenter = new AddBloggerPresenter(service);
+            addBloggerPresenter = new AddBloggerPresenter(service, scanner);
         }
         return addBloggerPresenter;
     }
@@ -66,7 +69,7 @@ public class MainPresenter {
     
     private AddBlogPresenter getAddBlogPresenter() {
         if (addBlogPresenter == null) {
-            addBlogPresenter = new AddBlogPresenter(service);
+            addBlogPresenter = new AddBlogPresenter(service, scanner);
         }
         return addBlogPresenter;
     }

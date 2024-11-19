@@ -3,6 +3,7 @@ package com.weblog.service;
 import java.util.List;
 import com.weblog.entity.Blog;
 import com.weblog.entity.Blogger;
+import com.weblog.entity.BloggerInterest;
 import com.weblog.service.managers.BlogManager;
 import com.weblog.service.managers.BloggerManager;
 
@@ -29,6 +30,10 @@ public class Service {
 
     public Blogger createBlogger(Blogger blogger) {
         return bloggerManager.createBlogger(blogger);
+    }
+
+    public BloggerInterest createBloggerInterest(BloggerInterest interest) {
+        return bloggerManager.createBloggerInterest(interest);
     }
 
     public List<Blogger> getAllBloggers() {

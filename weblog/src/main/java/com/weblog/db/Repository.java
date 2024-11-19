@@ -3,16 +3,20 @@ package com.weblog.db;
 import java.util.ArrayList;
 import com.weblog.entity.Blog;
 import com.weblog.entity.Blogger;
+import com.weblog.entity.BloggerInterest;
 import com.weblog.db.DAO.BlogDAO;
 import com.weblog.db.DAO.BloggerDAO;
+import com.weblog.db.DAO.BloggerInterestDAO;
 
 public class Repository {
     private BlogDAO blogDAO;
     private BloggerDAO bloggerDAO;
+    private BloggerInterestDAO bloggerInterestDAO;
 
-    public Repository(BlogDAO blogDAO, BloggerDAO bloggerDAO) {
+    public Repository(BlogDAO blogDAO, BloggerDAO bloggerDAO, BloggerInterestDAO bloggerInterestDAO) {
         this.blogDAO = blogDAO;
         this.bloggerDAO = bloggerDAO;
+        this.bloggerInterestDAO = bloggerInterestDAO;
     }
 
     public Blog insertBlog(Blog blog) {
@@ -25,6 +29,10 @@ public class Repository {
 
     public Blogger insertBlogger(Blogger blogger) {
         return bloggerDAO.insert(blogger);
+    }
+
+    public BloggerInterest insertBloggerInterest(BloggerInterest interest) {
+        return bloggerInterestDAO.insert(interest);
     }
 
     public ArrayList<Blogger> getAllBloggers() {

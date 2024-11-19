@@ -4,8 +4,10 @@ import java.sql.*;
 
 import com.weblog.db.DAO.BlogDAO;
 import com.weblog.db.DAO.BloggerDAO;
+import com.weblog.db.DAO.BloggerInterestDAO;
 import com.weblog.db.impl.BlogDAOImpl;
 import com.weblog.db.impl.BloggerDAOImpl;
+import com.weblog.db.impl.BloggerInterestDAOImpl;
 import com.weblog.db.Repository;
 import com.weblog.service.managers.BlogManager;
 import com.weblog.service.managers.BloggerManager;
@@ -31,7 +33,8 @@ public class WeBlog {
 		try (Connection db = DriverManager.getConnection(URL, USER, PASSWORD);) {
 			BlogDAO blogDAO = new BlogDAOImpl(db);
 			BloggerDAO bloggerDAO = new BloggerDAOImpl(db);
-			Repository repository = new Repository(blogDAO, bloggerDAO);
+			BloggerInterestDAO bloggerInterestDAO = new BloggerInterestDAOImpl(db);
+			Repository repository = new Repository(blogDAO, bloggerDAO, bloggerInterestDAO);
 
 			BlogManager blogManager = new BlogManagerImpl(repository);
 			BloggerManager bloggerManager = new BloggerManagerImpl(repository);

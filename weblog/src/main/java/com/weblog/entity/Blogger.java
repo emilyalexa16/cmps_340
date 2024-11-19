@@ -1,16 +1,21 @@
 package com.weblog.entity;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class Blogger {
     private String email;
     private String password;
     private String name;
     private String address;
+    private List<BloggerInterest> interests;
 
     public Blogger() {
         email = "";
         password = "";
         name = "";
         address = "";
+        interests = new ArrayList<BloggerInterest>();
     }
 
     // Getters
@@ -23,6 +28,8 @@ public class Blogger {
 
     public String getAddress() { return address; }
 
+    public List<BloggerInterest> getInterests() { return interests; }
+
 
     // Setters
 
@@ -33,5 +40,7 @@ public class Blogger {
     public void setName(String input) { name = input;}
 
     public void setAddress(String input) { address = input; }
+
+    public void setInterests(List<BloggerInterest> input) { interests = input; }
 
 }

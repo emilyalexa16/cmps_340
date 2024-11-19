@@ -16,13 +16,7 @@ public class ListAllBlogsPresenter {
     public void begin() {
         List<Blog> blogs = new ArrayList<Blog>();
         blogs = service.getAllBlogs();
-        for (Blog blog : blogs) {
-            System.out.println(blog.getId());
-            System.out.println(blog.getTitle());
-            System.out.println(blog.getBody());
-            System.out.println(blog.getPrivacy());
-            System.out.println(blog.getDateTime());
-            System.out.println(blog.getBloggerName());
-        }
+        ListAllBlogsView view = new ListAllBlogsView(blogs);
+        view.display();
     }
 }

@@ -3,6 +3,7 @@ package com.weblog.service.impl;
 import java.util.List;
 import com.weblog.db.Repository;
 import com.weblog.entity.Blogger;
+import com.weblog.entity.BloggerInterest;
 import com.weblog.service.managers.BloggerManager;
 
 public class BloggerManagerImpl implements BloggerManager {
@@ -16,6 +17,11 @@ public class BloggerManagerImpl implements BloggerManager {
     @Override
     public Blogger createBlogger(Blogger blogger) {
         return repository.insertBlogger(blogger);
+    }
+
+    @Override
+    public BloggerInterest createBloggerInterest(BloggerInterest interest) {
+        return repository.insertBloggerInterest(interest);
     }
 
     @Override
