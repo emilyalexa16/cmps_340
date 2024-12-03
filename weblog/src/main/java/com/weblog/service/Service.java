@@ -1,6 +1,8 @@
 package com.weblog.service;
 
 import java.util.List;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import com.weblog.entity.Blog;
 import com.weblog.entity.Blogger;
 import com.weblog.entity.BloggerInterest;
@@ -38,5 +40,9 @@ public class Service {
 
     public List<Blogger> getAllBloggers() {
         return bloggerManager.getAllBloggers();
+    }
+
+    public boolean bloggerIsValid(String email, String password, BCryptPasswordEncoder encoder) {
+        return bloggerManager.bloggerIsValid(email, password, encoder);
     }
 }

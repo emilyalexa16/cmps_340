@@ -1,6 +1,8 @@
 package com.weblog.db;
 
 import java.util.ArrayList;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import com.weblog.entity.Blog;
 import com.weblog.entity.Blogger;
 import com.weblog.entity.BloggerInterest;
@@ -37,5 +39,9 @@ public class Repository {
 
     public ArrayList<Blogger> getAllBloggers() {
         return bloggerDAO.getAllBloggers();
+    }
+
+    public boolean bloggerIsValid(String email, String password, BCryptPasswordEncoder encoder) {
+        return bloggerDAO.isValid(email, password, encoder);
     }
 }

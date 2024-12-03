@@ -1,23 +1,29 @@
 package com.weblog.ui;
 
 import java.util.Scanner;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import com.weblog.service.Service;
 import com.weblog.ui.blog.AddBlogPresenter;
 import com.weblog.ui.blog.ListAllBlogsPresenter;
-import com.weblog.ui.blogger.AddBloggerPresenter;
+import com.weblog.ui.blogger.LoginBloggerPresenter;
+import com.weblog.ui.blogger.RegisterBloggerPresenter;
 import com.weblog.ui.blogger.ListAllBloggersPresenter;
+import com.weblog.ui.views.InvalidSelectionView;
 
 public class MainPresenter {
     private MainView mainView;
     private Service service;
     private Scanner scanner = new Scanner(System.in);
+    private BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(14);
 
     // Blog presenters
     private AddBlogPresenter addBlogPresenter;
     private ListAllBlogsPresenter listAllBlogsPresenter;
 
     // Blogger presenters
-    private AddBloggerPresenter addBloggerPresenter;
+    private LoginBloggerPresenter loginBloggerPresenter;
+    private RegisterBloggerPresenter registerBloggerPresenter;
     private ListAllBloggersPresenter listAllBloggersPresenter;
 
     public MainPresenter(Service service) {
@@ -27,37 +33,68 @@ public class MainPresenter {
 
     public void begin() {
         int choice = -1;
-        String message = "Please choose an option:";
-        while (choice != 5) {
-            mainView.display(message);
+        while (choice != 3) {
+            mainView.displayBeforeLogin(scanner);
             choice = mainView.getUserChoice();
             switch (choice) {
                 case 1:
-                    getAddBloggerPresenter().begin();
+                    getLoginBloggerPresenter().begin();
+                    if (getLoginBloggerPresenter().loginSuccessful() == true) {
+                        String userEmail = getLoginBloggerPresenter().getEmail();
+                        mainMenu(userEmail);
+                    }
                     break;
                 case 2:
-                    getListAllBloggersPresenter().begin();
+                    String userEmail = getRegisterBloggerPresenter().begin();
+                    mainMenu(userEmail);
                     break;
                 case 3:
-                    getAddBlogPresenter().begin();
-                    break;
-                case 4:
-                    getListAllBlogsPresenter().begin();
-                    break;
-                case 5:
                     break;
                 default:
-                    System.out.println("Invalid selection. Select a number from 1-5.");
+                    InvalidSelectionView invalidSelectionView = new InvalidSelectionView();
+                    String message = "Select a number from 1-3.";
+                    invalidSelectionView.display(message);
             }
         }
         scanner.close();
     }
 
-    private AddBloggerPresenter getAddBloggerPresenter() {
-        if (addBloggerPresenter == null) {
-            addBloggerPresenter = new AddBloggerPresenter(service, scanner);
+    public void mainMenu(String userEmail) {
+        int choice = -1;
+        while (choice != 4) {
+            mainView.displayAfterLogin(scanner);
+            choice = mainView.getUserChoice();
+            switch (choice) {
+                case 1:
+                    getListAllBloggersPresenter().begin();
+                    break;
+                case 2:
+                    getAddBlogPresenter().begin(userEmail);
+                    break;
+                case 3:
+                    getListAllBlogsPresenter().begin();
+                    break;
+                case 4:
+                    System.exit(0);
+                default:
+                    InvalidSelectionView invalidSelectionView = new InvalidSelectionView();
+                    invalidSelectionView.display("Select a number from 1-4.");
+            }
         }
-        return addBloggerPresenter;
+    }
+
+    private LoginBloggerPresenter getLoginBloggerPresenter() {
+        if (loginBloggerPresenter == null) {
+            loginBloggerPresenter = new LoginBloggerPresenter(service, scanner, encoder);
+        }
+        return loginBloggerPresenter;
+    }
+
+    private RegisterBloggerPresenter getRegisterBloggerPresenter() {
+        if (registerBloggerPresenter == null) {
+            registerBloggerPresenter = new RegisterBloggerPresenter(service, scanner);
+        }
+        return registerBloggerPresenter;
     }
 
     private ListAllBloggersPresenter getListAllBloggersPresenter() {

@@ -1,6 +1,8 @@
 package com.weblog.service.impl;
 
 import java.util.List;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import com.weblog.db.Repository;
 import com.weblog.entity.Blogger;
 import com.weblog.entity.BloggerInterest;
@@ -23,10 +25,15 @@ public class BloggerManagerImpl implements BloggerManager {
     public BloggerInterest createBloggerInterest(BloggerInterest interest) {
         return repository.insertBloggerInterest(interest);
     }
-
+    
     @Override
     public List<Blogger> getAllBloggers() {
         return repository.getAllBloggers();
+    }
+
+    @Override
+    public boolean bloggerIsValid(String email, String password, BCryptPasswordEncoder encoder) {
+        return repository.bloggerIsValid(email, password, encoder);
     }
 
 }

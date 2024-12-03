@@ -2,6 +2,7 @@ package com.weblog.ui.blog;
 
 import java.util.Scanner;
 import com.weblog.service.Service;
+import com.weblog.ui.views.AddBlogView;
 import com.weblog.entity.Blog;
 
 public class AddBlogPresenter {
@@ -14,22 +15,23 @@ public class AddBlogPresenter {
         this.scanner = scanner;
     }
 
-    public void begin() {
+    public void begin(String userEmail) {
         Blog blog = new Blog();
+        AddBlogView addBlogView = new AddBlogView();
+        
+        blog.setEmail(userEmail);
 
-        System.out.print("Enter your email: ");
-        blog.setEmail(scanner.nextLine());
-
-        System.out.print("Create a blog title: ");
+        addBlogView.createTitle();
         blog.setTitle(scanner.nextLine());
 
-        System.out.print("Create the body of your blog: ");
+        addBlogView.createBody();
         blog.setBody(scanner.nextLine());
 
-        System.out.print("Make this blog private? [Y/N] ");
+        addBlogView.choosePrivacy();
         blog.setPrivacy(scanner.next());
 
         blog = service.createBlog(blog);
-        System.out.println("Blog created!");
+        addBlogView.confirmationMessage();
     }
+
 }

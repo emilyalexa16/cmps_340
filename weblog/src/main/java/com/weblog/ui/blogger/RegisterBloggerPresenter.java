@@ -3,40 +3,45 @@ package com.weblog.ui.blogger;
 import java.util.Scanner;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import com.weblog.service.Service;
+import com.weblog.ui.views.RegisterBloggerView;
 import com.weblog.entity.Blogger;
 import com.weblog.entity.BloggerInterest;
 
-public class AddBloggerPresenter {
+public class RegisterBloggerPresenter {
 
     private Service service;
     private Scanner scanner;
     private BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(14);
+    RegisterBloggerView registerBloggerView = new RegisterBloggerView();
+    private String userEmail;
 
-    public AddBloggerPresenter(Service service, Scanner scanner) {
+    public RegisterBloggerPresenter(Service service, Scanner scanner) {
         this.service = service;
         this.scanner = scanner;
     }
 
-    public void begin() {
+    public String begin() {
         Blogger blogger = createBloggerTuple();
         createInterestTuples(blogger);
-        System.out.println("Blogger created!");
+        registerBloggerView.confirmationMessage();
+        userEmail = blogger.getEmail();
+        return userEmail;
     }
 
     public Blogger createBloggerTuple() {
         Blogger blogger = new Blogger();
-
-        System.out.print("Enter your email: ");
+        
+        registerBloggerView.enterEmail();
         blogger.setEmail(scanner.next());
 
-        System.out.print("Create a password: ");
+        registerBloggerView.createPassword();
         String encodedPswd = encoder.encode(scanner.next());
         blogger.setPassword(encodedPswd);
 
-        System.out.print("Create your blogger name: ");
+        registerBloggerView.createName();
         blogger.setName(scanner.next());
 
-        System.out.print("Create your blogger address: ");
+        registerBloggerView.enterAddress();
         blogger.setAddress(scanner.next());
 
         blogger = service.createBlogger(blogger);

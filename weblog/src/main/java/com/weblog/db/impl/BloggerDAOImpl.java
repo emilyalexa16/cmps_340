@@ -2,6 +2,7 @@ package com.weblog.db.impl;
 
 import java.sql.*;
 import java.util.ArrayList;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import com.weblog.entity.Blogger;
 import com.weblog.db.DAO.BloggerDAO;
 
@@ -40,6 +41,31 @@ public class BloggerDAOImpl implements BloggerDAO {
             rs.close();
         } catch (Exception e) { e.printStackTrace(); }
         return bloggers;
+    }
+
+    @Override
+    public boolean isValid(String email, String plainTextPassword, BCryptPasswordEncoder encoder) {
+        boolean isValid = true;
+        String truePassword = "";
+
+        String sql = "SELECT email FROM blogger WHERE email = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            if (!rs.next()) { return !isValid; }
+            rs.close();
+        } catch (Exception e) { e.printStackTrace(); }
+
+        String sql2 = "SELECT password FROM blogger WHERE email = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql2)) {
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) { truePassword = rs.getString(1); }
+            rs.close();
+        } catch (Exception e) { e.printStackTrace(); }
+
+        isValid = encoder.matches(plainTextPassword, truePassword);
+        return isValid;
     }
 
     private Blogger resultSetToBlogger(ResultSet rs) throws SQLException {

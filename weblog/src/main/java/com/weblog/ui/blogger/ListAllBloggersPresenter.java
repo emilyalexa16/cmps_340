@@ -3,6 +3,7 @@ package com.weblog.ui.blogger;
 import java.util.List;
 import java.util.ArrayList;
 import com.weblog.service.Service;
+import com.weblog.ui.views.ListAllBloggersView;
 import com.weblog.entity.Blogger;
 
 public class ListAllBloggersPresenter {

@@ -1,4 +1,4 @@
-package com.weblog.ui.blogger;
+package com.weblog.ui.views;
 
 import java.util.List;
 import com.weblog.entity.Blogger;
