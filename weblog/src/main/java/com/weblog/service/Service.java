@@ -38,8 +38,20 @@ public class Service {
         return bloggerManager.createBloggerInterest(interest);
     }
 
+    public Blogger getBlogger(String email) {
+        return bloggerManager.getBlogger(email);
+    }
+
     public List<Blogger> getAllBloggers() {
         return bloggerManager.getAllBloggers();
+    }
+
+    public List<Blog> getAllBlogsOf(String bloggerEmail) {
+        return blogManager.getAllBlogsOf(bloggerEmail);
+    }
+
+    public List<Blog> getPublicBlogsOf(String bloggerEmail) {
+        return blogManager.getPublicBlogsOf(bloggerEmail);
     }
 
     public boolean bloggerIsValid(String email, String password, BCryptPasswordEncoder encoder) {

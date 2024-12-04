@@ -9,6 +9,7 @@ public class Blogger {
     private String name;
     private String address;
     private List<BloggerInterest> interests;
+    private boolean isReaderOf;
 
     public Blogger() {
         email = "";
@@ -16,6 +17,7 @@ public class Blogger {
         name = "";
         address = "";
         interests = new ArrayList<BloggerInterest>();
+        isReaderOf = false;
     }
 
     // Getters
@@ -30,6 +32,8 @@ public class Blogger {
 
     public List<BloggerInterest> getInterests() { return interests; }
 
+    public boolean isReaderOf(Blogger blogger) { return isReaderOf; }
+
 
     // Setters
 
@@ -42,5 +46,7 @@ public class Blogger {
     public void setAddress(String input) { address = input; }
 
     public void setInterests(List<BloggerInterest> input) { interests = input; }
+
+    public void setReaderOf(Blogger blogger) { isReaderOf = true; }
 
 }

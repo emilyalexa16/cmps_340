@@ -41,6 +41,18 @@ public class Repository {
         return bloggerDAO.getAllBloggers();
     }
 
+    public ArrayList<Blog> getAllBlogsOf(String bloggerEmail) {
+        return blogDAO.getAllBlogsOf(bloggerEmail);
+    }
+
+    public ArrayList<Blog> getPublicBlogsOf(String bloggerEmail) {
+        return blogDAO.getPublicBlogsOf(bloggerEmail);
+    }
+
+    public Blogger getBlogger(String email) {
+        return bloggerDAO.getBlogger(email);
+    }
+
     public boolean bloggerIsValid(String email, String password, BCryptPasswordEncoder encoder) {
         return bloggerDAO.isValid(email, password, encoder);
     }

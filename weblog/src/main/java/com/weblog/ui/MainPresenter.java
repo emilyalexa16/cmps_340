@@ -6,9 +6,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import com.weblog.service.Service;
 import com.weblog.ui.blog.AddBlogPresenter;
 import com.weblog.ui.blog.ListAllBlogsPresenter;
+import com.weblog.ui.blog.ReadBlogsPresenter;
 import com.weblog.ui.blogger.LoginBloggerPresenter;
 import com.weblog.ui.blogger.RegisterBloggerPresenter;
 import com.weblog.ui.blogger.ListAllBloggersPresenter;
+import com.weblog.ui.blogger.AddReadersPresenter;
 import com.weblog.ui.views.InvalidSelectionView;
 
 public class MainPresenter {
@@ -20,11 +22,13 @@ public class MainPresenter {
     // Blog presenters
     private AddBlogPresenter addBlogPresenter;
     private ListAllBlogsPresenter listAllBlogsPresenter;
+    private ReadBlogsPresenter readBlogsPresenter;
 
     // Blogger presenters
     private LoginBloggerPresenter loginBloggerPresenter;
     private RegisterBloggerPresenter registerBloggerPresenter;
     private ListAllBloggersPresenter listAllBloggersPresenter;
+    private AddReadersPresenter addReadersPresenter;
 
     public MainPresenter(Service service) {
         this.service = service;
@@ -61,7 +65,7 @@ public class MainPresenter {
 
     public void mainMenu(String userEmail) {
         int choice = -1;
-        while (choice != 4) {
+        while (choice != 6) {
             mainView.displayAfterLogin(scanner);
             choice = mainView.getUserChoice();
             switch (choice) {
@@ -75,12 +79,39 @@ public class MainPresenter {
                     getListAllBlogsPresenter().begin();
                     break;
                 case 4:
+                    getAddReadersPresenter().begin(userEmail);
+                    break;
+                case 5:
+                    getReadBlogsPresenter().begin(userEmail);
+                    break;
+                case 6:
                     System.exit(0);
                 default:
                     InvalidSelectionView invalidSelectionView = new InvalidSelectionView();
-                    invalidSelectionView.display("Select a number from 1-4.");
+                    invalidSelectionView.display("Select a number from 1-6.");
             }
         }
+    }
+    
+    private AddBlogPresenter getAddBlogPresenter() {
+        if (addBlogPresenter == null) {
+            addBlogPresenter = new AddBlogPresenter(service, scanner);
+        }
+        return addBlogPresenter;
+    }
+
+    private ListAllBlogsPresenter getListAllBlogsPresenter() {
+        if (listAllBlogsPresenter == null) {
+            listAllBlogsPresenter = new ListAllBlogsPresenter(service);
+        }
+        return listAllBlogsPresenter;
+    }
+
+    private ReadBlogsPresenter getReadBlogsPresenter() {
+        if (readBlogsPresenter == null) {
+            readBlogsPresenter = new ReadBlogsPresenter(service, scanner);
+        }
+        return readBlogsPresenter;
     }
 
     private LoginBloggerPresenter getLoginBloggerPresenter() {
@@ -103,18 +134,12 @@ public class MainPresenter {
         }
         return listAllBloggersPresenter;
     }
-    
-    private AddBlogPresenter getAddBlogPresenter() {
-        if (addBlogPresenter == null) {
-            addBlogPresenter = new AddBlogPresenter(service, scanner);
+
+    private AddReadersPresenter getAddReadersPresenter() {
+        if (addReadersPresenter == null) {
+            addReadersPresenter = new AddReadersPresenter(service, scanner);
         }
-        return addBlogPresenter;
+        return addReadersPresenter;
     }
 
-    private ListAllBlogsPresenter getListAllBlogsPresenter() {
-        if (listAllBlogsPresenter == null) {
-            listAllBlogsPresenter = new ListAllBlogsPresenter(service);
-        }
-        return listAllBlogsPresenter;
-    }
 }

@@ -25,6 +25,11 @@ public class BloggerManagerImpl implements BloggerManager {
     public BloggerInterest createBloggerInterest(BloggerInterest interest) {
         return repository.insertBloggerInterest(interest);
     }
+
+    @Override
+    public Blogger getBlogger(String email) {
+        return repository.getBlogger(email);
+    }
     
     @Override
     public List<Blogger> getAllBloggers() {

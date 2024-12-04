@@ -23,4 +23,14 @@ public class BlogManagerImpl implements BlogManager {
         return repository.getAllBlogs();
     }
 
+    @Override
+    public List<Blog> getAllBlogsOf(String bloggerEmail) {
+        return repository.getAllBlogsOf(bloggerEmail);
+    }
+
+    @Override
+    public List<Blog> getPublicBlogsOf(String bloggerEmail) {
+        return repository.getPublicBlogsOf(bloggerEmail);
+    }
+
 }

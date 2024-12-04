@@ -28,6 +28,20 @@ public class BloggerDAOImpl implements BloggerDAO {
     }
 
     @Override
+    public Blogger getBlogger(String email) {
+        Blogger blogger = new Blogger();
+        String sql = "SELECT * FROM blogger WHERE email = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            rs.next();
+            blogger = resultSetToBlogger(rs);
+            rs.close();
+        } catch (Exception e) { e.printStackTrace(); }
+        return blogger;
+    }
+
+    @Override
     public ArrayList<Blogger> getAllBloggers() {
         ArrayList<Blogger> bloggers = new ArrayList<Blogger>();
         String sql = "SELECT email, name, address FROM blogger";
