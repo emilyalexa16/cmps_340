@@ -23,3 +23,11 @@ CREATE TABLE blog (
     PRIMARY KEY (id),
     FOREIGN KEY (email) REFERENCES blogger(email)
 );
+
+CREATE TABLE reader (
+    blogger_email varchar(30),
+    follower_email varchar(30),
+    PRIMARY KEY (blogger_email, follower_email),
+    FOREIGN KEY (blogger_email) REFERENCES blogger(email),
+    FOREIGN KEY (follower_email) REFERENCES blogger(email)
+);

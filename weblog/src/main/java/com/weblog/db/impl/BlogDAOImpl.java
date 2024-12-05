@@ -81,6 +81,7 @@ public class BlogDAOImpl implements BlogDAO {
         blog.setId(rs.getInt(1));
         blog.setTitle(rs.getString(2));
         blog.setBody(rs.getString(3));
+        //! this used to be rs.getString not boolean!
         blog.setPrivacy(rs.getString(4));
         blog.setDateTime(rs.getString(5));
         blog.setEmail(rs.getString(6));

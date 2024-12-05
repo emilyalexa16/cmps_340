@@ -30,7 +30,7 @@ public class ReadBlogsPresenter {
         readBlogsView.selectBlogger();
         userSelection = selectedBlogger();
         String userSelectionEmail = userSelection.getEmail();
-        if (user.isReaderOf(userSelection)) {
+        if (service.isValidPair(userSelection, user)) {
             List<Blog> allBlogs = new ArrayList<Blog>();
             allBlogs = service.getAllBlogsOf(userSelectionEmail);
             listBlogs(allBlogs);

@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import com.weblog.service.Service;
 import com.weblog.entity.Blogger;
+import com.weblog.entity.Reader;
 import com.weblog.ui.views.ListAllBloggersView;
 import com.weblog.ui.views.AddReadersView;
 
@@ -22,11 +23,11 @@ public class AddReadersPresenter {
 
     public void begin(String email) {
         Blogger user = new Blogger();
-        user = service.getBlogger(email);
+        user.setEmail(email);
 
         listAllBloggers();
         addReadersView.selectBloggers();
-        setReaders(user);
+        setReadersOf(user);
         addReadersView.confirmationMessage();
     }
 
@@ -37,14 +38,15 @@ public class AddReadersPresenter {
         view.display();
     }
 
-    public void setReaders(Blogger user) {
+    public void setReadersOf(Blogger user) {
         String input = scanner.nextLine();
         String cleanedInput = input.replaceAll(" ", "");
         String[] readerEmails = cleanedInput.split(",");
         for (String readerEmail : readerEmails) {
-            Blogger blogger = new Blogger();
-            blogger = service.getBlogger(readerEmail);
-            blogger.setReaderOf(user);
+            Reader reader = new Reader();
+            reader.setBloggerEmail(user.getEmail());
+            reader.setFollowerEmail(readerEmail);
+            service.createReader(reader);
         }
     }
 }

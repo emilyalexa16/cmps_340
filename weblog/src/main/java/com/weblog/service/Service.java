@@ -6,16 +6,21 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import com.weblog.entity.Blog;
 import com.weblog.entity.Blogger;
 import com.weblog.entity.BloggerInterest;
+import com.weblog.entity.Reader;
 import com.weblog.service.managers.BlogManager;
 import com.weblog.service.managers.BloggerManager;
+import com.weblog.service.managers.ReaderManager;
 
 public class Service {
     private BlogManager blogManager;
     private BloggerManager bloggerManager;
+    private ReaderManager readerManager;
 
-    public Service(BlogManager blogManager, BloggerManager bloggerManager) {
+    public Service(BlogManager blogManager, BloggerManager bloggerManager, 
+                   ReaderManager readerManager) {
         this.blogManager = blogManager;
         this.bloggerManager = bloggerManager;
+        this.readerManager = readerManager;
     }
 
     // Blog Management
@@ -56,5 +61,15 @@ public class Service {
 
     public boolean bloggerIsValid(String email, String password, BCryptPasswordEncoder encoder) {
         return bloggerManager.bloggerIsValid(email, password, encoder);
+    }
+
+    // Reader Management
+
+    public Reader createReader(Reader reader) {
+        return readerManager.createReader(reader);
+    }
+
+    public boolean isValidPair(Blogger blogger, Blogger follower) {
+        return readerManager.isValidPair(blogger, follower);
     }
 }

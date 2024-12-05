@@ -26,7 +26,7 @@ public class ListAllBlogsView {
 
     public void printPrivacy(Blog blog) {
         System.out.print("Public or Private: ");
-        if (blog.getPrivacy() == true) { System.out.println("Private"); }
+        if (blog.getPrivacy()) { System.out.println("Private"); } 
         else { System.out.println("Public"); }
     }
 }
