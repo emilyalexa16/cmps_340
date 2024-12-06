@@ -45,12 +45,9 @@ public class Blog {
 
     public void setBody(String input) { body = input; }
 
-    //! decide on boolean or string if boolean change to this.is_private = input
-    //! if string accoutn for Y, N, t, or f
     public void setPrivacy(String input) {
         if (input.equals("Y") || input.equals("t")) { this.is_private = true; }
         else if (input.equals("N") || input.equals("f")) { this.is_private = false; }
-        else { System.out.println("From Blog.java: please enter 'Y', or 'N'"); }
     }
 
     public void setDateTime(String input) { dateTime = input; }

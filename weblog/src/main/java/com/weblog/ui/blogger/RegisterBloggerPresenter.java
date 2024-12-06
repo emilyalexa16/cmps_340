@@ -41,16 +41,16 @@ public class RegisterBloggerPresenter {
         registerBloggerView.createName();
         blogger.setName(scanner.next());
 
+        scanner.nextLine(); // consume leftover new line
         registerBloggerView.enterAddress();
-        blogger.setAddress(scanner.next());
+        blogger.setAddress(scanner.nextLine());
 
         blogger = service.createBlogger(blogger);
         return blogger;
     }
 
     public void createInterestTuples(Blogger blogger) {
-        System.out.print("Enter any number of interests, separated by commas: ");
-        scanner.nextLine(); // consume leftover new line
+        registerBloggerView.enterInterests();
         String input = scanner.nextLine();
         String cleanedInput = input.replaceAll(" ", "");
         String[] interests = cleanedInput.split(",");

@@ -28,14 +28,6 @@ public class AddBlogPresenter {
         blog.setBody(scanner.nextLine());
 
         addBlogView.choosePrivacy();
-        //! maybe do this if you want to have setPrivacy take in a boolean
-        // String privacyInput = scanner.nextLine();
-
-        // if (privacyInput.equals("Y")) {
-        //     blog.setPrivacy(true);
-        // } else {
-        //     blog.setPrivacy(false);
-        // }
         blog.setPrivacy(scanner.next());
 
         blog = service.createBlog(blog);

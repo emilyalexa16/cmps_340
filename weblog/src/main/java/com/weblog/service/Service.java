@@ -33,6 +33,14 @@ public class Service {
         return blogManager.getAllBlogs();
     }
 
+    public List<Blog> getAllBlogsOf(String bloggerEmail) {
+        return blogManager.getAllBlogsOf(bloggerEmail);
+    }
+
+    public List<Blog> getPublicBlogsOf(String bloggerEmail) {
+        return blogManager.getPublicBlogsOf(bloggerEmail);
+    }
+
     // Blogger Management
 
     public Blogger createBlogger(Blogger blogger) {
@@ -49,14 +57,6 @@ public class Service {
 
     public List<Blogger> getAllBloggers() {
         return bloggerManager.getAllBloggers();
-    }
-
-    public List<Blog> getAllBlogsOf(String bloggerEmail) {
-        return blogManager.getAllBlogsOf(bloggerEmail);
-    }
-
-    public List<Blog> getPublicBlogsOf(String bloggerEmail) {
-        return blogManager.getPublicBlogsOf(bloggerEmail);
     }
 
     public boolean bloggerIsValid(String email, String password, BCryptPasswordEncoder encoder) {

@@ -12,6 +12,8 @@ public class RegisterBloggerView {
 
     public void enterAddress() { System.out.print("Enter your address: "); }
 
+    public void enterInterests() { System.out.print("Enter any number of interests, separated by commas: "); }
+
     public void confirmationMessage() { System.out.println("Registration complete!");}
 
 }

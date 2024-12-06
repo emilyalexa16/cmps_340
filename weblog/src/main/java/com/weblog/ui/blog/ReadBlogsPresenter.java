@@ -28,16 +28,16 @@ public class ReadBlogsPresenter {
 
         listAllBloggers();
         readBlogsView.selectBlogger();
-        userSelection = selectedBlogger();
+        userSelection = getSelectedBlogger();
         String userSelectionEmail = userSelection.getEmail();
         if (service.isValidPair(userSelection, user)) {
             List<Blog> allBlogs = new ArrayList<Blog>();
             allBlogs = service.getAllBlogsOf(userSelectionEmail);
-            listBlogs(allBlogs);
+            readBlogsView.listBlogs(allBlogs);
         } else {
             List<Blog> publicBlogs = new ArrayList<Blog>();
             publicBlogs = service.getPublicBlogsOf(userSelectionEmail);
-            listBlogs(publicBlogs);
+            readBlogsView.listBlogs(publicBlogs);
         }
 
     }
@@ -45,30 +45,11 @@ public class ReadBlogsPresenter {
     public void listAllBloggers() {
         List<Blogger> bloggers = new ArrayList<Blogger>();
         bloggers = service.getAllBloggers();
-        ListAllBloggersView view = new ListAllBloggersView(bloggers);
-        view.display();
+        ListAllBloggersView listAllBloggersView = new ListAllBloggersView(bloggers);
+        listAllBloggersView.display();
     }
 
-    public void listBlogs(List<Blog> blogs) {
-        System.out.println();
-        for (Blog blog : blogs) {
-            System.out.println("Id: " + blog.getId());
-            System.out.println("Title: " + blog.getTitle());
-            System.out.println("Body: " + blog.getBody());
-            printPrivacy(blog);
-            System.out.println("Date/Time: "+ blog.getDateTime());
-            System.out.println("Blogger Name: " + blog.getBloggerName());
-            System.out.println();
-        }
-    }
-
-    public void printPrivacy(Blog blog) {
-        System.out.print("Public or Private: ");
-        if (blog.getPrivacy() == true) { System.out.println("Private"); }
-        else { System.out.println("Public"); }
-    }
-
-    public Blogger selectedBlogger() {
+    public Blogger getSelectedBlogger() {
         String input = scanner.nextLine();
         String cleanedInput = input.replaceAll(" ", "");
         Blogger blogger = new Blogger();

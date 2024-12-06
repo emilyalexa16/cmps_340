@@ -36,6 +36,14 @@ public class Repository {
         return blogDAO.getAllBlogs();
     }
 
+    public ArrayList<Blog> getAllBlogsOf(String bloggerEmail) {
+        return blogDAO.getAllBlogsOf(bloggerEmail);
+    }
+
+    public ArrayList<Blog> getPublicBlogsOf(String bloggerEmail) {
+        return blogDAO.getPublicBlogsOf(bloggerEmail);
+    }
+
     // Blogger methods
 
     public Blogger insertBlogger(Blogger blogger) {
@@ -48,14 +56,6 @@ public class Repository {
 
     public ArrayList<Blogger> getAllBloggers() {
         return bloggerDAO.getAllBloggers();
-    }
-
-    public ArrayList<Blog> getAllBlogsOf(String bloggerEmail) {
-        return blogDAO.getAllBlogsOf(bloggerEmail);
-    }
-
-    public ArrayList<Blog> getPublicBlogsOf(String bloggerEmail) {
-        return blogDAO.getPublicBlogsOf(bloggerEmail);
     }
 
     public Blogger getBlogger(String email) {
